@@ -38,6 +38,15 @@ build_msvc.bat
 | `Const % 97` (1-digit unrolled) | `57.70 ns` | `1.19x` | `1.11%` | `261 insns / 861 B` | `0` / `0` |
 | **`Branchless 4-dig` (Ours)** | **`10.04 ns`** | **`6.78x` / `5.75x`** | **`1.11%`** | **`25 insns / 100 B`** | **`0` / `0`** |
 
+## Papers & Bitcoin Blockchain Provenance
+
+- **Bilingual Preprints (`CC BY 4.0`):** [English (`EN`)](paper/ZND-11_Division_Free_CNJ_CPF_CNPJ_Z3_EN.pdf) · [Português (`PT-BR`)](paper/ZND-11_Validacao_Sem_Divisao_CNJ_CPF_CNPJ_Z3_PT-BR.pdf)
+- **Prior-Art Anchoring (Bitcoin Block `#980410`):** Independent cryptographic timestamps (`.ots` OpenTimestamps proofs + RegistrarObra certificates in 8 languages for the papers and English for the `v1.0.0` source snapshot) are included in [`proof/registrarobra/`](proof/registrarobra/README.md) ([TX `1805b786…`](https://mempool.space/tx/1805b786c795e3be4f6c78ef1cd86e7b90c4c04162be86f6d902458f685c3748)).
+
+## Methodology Note
+
+*AI-Accelerated Research:* Conception, architecture, experimental hypotheses, engineering decisions, and full accountability belong to the human author (R. Morbeck, Merun Labs). AI coding and editorial assistants were used to accelerate drafting, typesetting, and bilingual editing; all benchmarks, exhaustive domain checks, and Z3 SMT proofs (`UNSAT`) were executed deterministically on real hardware and are independently reproducible with `make test`, `build_msvc.bat`, and `python3 verify_z3.py`.
+
 ## License
 
-Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual papers (`EN` and `PT-BR`) on Zenodo are licensed under **CC BY 4.0**.
+Code is released under the **MIT License** (`LICENSE`). Accompanying bilingual papers (`EN` and `PT-BR`) in `paper/` and on Zenodo are licensed under **CC BY 4.0**.
