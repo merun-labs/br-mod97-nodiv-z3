@@ -3,9 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Standard: ISO C17](https://img.shields.io/badge/Standard-ISO%20C17-00599C.svg)]()
 [![Formal Verification: Z3 UNSAT](https://img.shields.io/badge/Z3%20SMT-2%2F2%20UNSAT-14532D.svg)]()
-<!-- Replace with your Zenodo DOI badge after upload:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25294692.svg)](https://doi.org/10.5281/zenodo.25294692)
 
 **Reproducible artifact for ZND-11:** *"Division-Free, Branchless Validation of Brazilian Public Identifiers (CNJ mod 97, CPF, CNPJ) in Unsigned 32-Bit Arithmetic"* (R. Morbeck, Merun Labs, Brasília, DF, Brazil).
 
