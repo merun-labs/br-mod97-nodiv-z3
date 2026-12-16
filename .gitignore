@@ -1,0 +1,8 @@
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+br_mod97_nodiv
+build/
+__pycache__/
