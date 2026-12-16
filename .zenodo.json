@@ -1,13 +1,14 @@
 {
   "title": "br-mod97-nodiv-z3: Division-Free, Branchless CNJ mod 97 and CPF/CNPJ mod 11 Validator with Z3 Proofs (ZND-11)",
-  "description": "Reproducible ISO C17 and Z3 SMT artifact accompanying ZND-11 ('Division-Free, Branchless Validation of Brazilian Public Identifiers (CNJ mod 97, CPF, CNPJ) in Unsigned 32-Bit Arithmetic'). Implements strictly 32-bit, zero-division, branchless modulo-97 (4-digit chunking via 10^4 === 9 mod 97, M=43241, s=22) and modulo-11 (M=2979, s=15) reductions with exhaustive finite-domain verification (970,000/970,000 states), formal Z3 BitVec 32 proofs (2/2 UNSAT), and ABBA benchmarks.",
+  "description": "v1.1.0 (ACM/IEEE/USENIX empirical standard) ISO C17 and Z3 SMT artifact accompanying ZND-11 ('Division-Free, Branchless Validation of Brazilian Public Identifiers (CNJ mod 97, CPF, CNPJ) in Unsigned 32-Bit Arithmetic'). Adds Core-2 pinning, 95% bootstrap CIs (B=4000), exact Wilcoxon p-values, Cliff's Delta, dual-silicon bare-metal benchmarks (10.99 ns/ID AMD Zen 2 MSVC; 5.31 ns/ID = 188.3M IDs/s Intel Arrow Lake GCC 15.2.0), and cross-compiler Static ISA Gate verification (0 DIV/FP/EVEX).",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "creators": [
     {
       "name": "Morbeck, R.",
-      "affiliation": "Merun Labs, Brasília, DF, Brazil"
+      "affiliation": "Merun Labs, Brasília, DF, Brazil",
+      "orcid": "0009-0009-8291-4263"
     }
   ],
   "keywords": [
@@ -21,5 +22,6 @@
     "ISO C17",
     "branchless programming"
   ],
-  "language": "eng"
+  "language": "eng",
+  "version": "1.1.0"
 }

@@ -1,10 +1,11 @@
 CC ?= cc
-CFLAGS ?= -O2 -std=c17 -Wall -Wextra
+CFLAGS ?= -O2 -std=c17 -Wall -Wextra -Werror -pthread
+LDFLAGS ?= -lm -pthread
 
 all: br_mod97_nodiv
 
 br_mod97_nodiv: br_mod97_nodiv.c
-	$(CC) $(CFLAGS) br_mod97_nodiv.c -o br_mod97_nodiv
+	$(CC) $(CFLAGS) br_mod97_nodiv.c -o br_mod97_nodiv $(LDFLAGS)
 
 test: br_mod97_nodiv
 	./br_mod97_nodiv
