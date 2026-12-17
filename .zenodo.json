@@ -1,6 +1,6 @@
 {
   "title": "br-mod97-nodiv-z3: Division-Free, Branchless CNJ mod 97 and CPF/CNPJ mod 11 Validator with Z3 Proofs (ZND-11)",
-  "description": "v1.2.0 (ACM/IEEE/USENIX empirical standard) ISO C17 and Z3 SMT artifact accompanying ZND-11 ('Division-Free, Branchless Validation of Brazilian Public Identifiers (CNJ mod 97, CPF, CNPJ) in Unsigned 32-Bit Arithmetic'). Adds Core-2 pinning, 95% bootstrap CIs (B=4000), exact Wilcoxon p-values, Cliff's Delta, dual-silicon bare-metal benchmarks (10.99 ns/ID AMD Zen 2 MSVC; 5.31 ns/ID = 188.3M IDs/s Intel Arrow Lake GCC 15.2.0), and cross-compiler Static ISA Gate verification (0 DIV/FP/EVEX).",
+  "description": "v1.2.0 (ACM/USENIX artifact evaluation guidelines) ISO C17 and Z3 SMT artifact accompanying ZND-11 ('Division-Free, Branchless Validation of Brazilian Public Identifiers (CNJ mod 97, CPF, CNPJ) in Unsigned 32-Bit Arithmetic'). Adds Core-2 pinning, 95% bootstrap CIs (B=4000), exact Wilcoxon p-values, Cliff's Delta, dual-silicon bare-metal benchmarks (10.99 ns/ID AMD Zen 2 MSVC; 5.31 ns/ID = 188.3M IDs/s Intel Arrow Lake GCC 15.2.0), and cross-compiler Static ISA Gate verification (0 DIV/FP/EVEX).",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

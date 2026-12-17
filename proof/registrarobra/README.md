@@ -32,10 +32,10 @@ sha256sum paper/ZND-11_Division_Free_CNJ_CPF_CNPJ_Z3_EN.pdf \
 ```bash
 # Requires opentimestamps-client (`pip install opentimestamps-client`)
 ots verify proof/registrarobra/ots/prova-blockchain-arquivo-DA3B7734.ots \
-           -f paper/ZND-11_Division_Free_CNJ_CPF_CNPJ_Z3_EN.pdf
+           -f /tmp/v10_anchored.pdf  # extract v1.0 via: git show d0c8ac9:paper/ZND-11_Division_Free_CNJ_CPF_CNPJ_Z3_EN.pdf
 
 ots verify proof/registrarobra/ots/prova-blockchain-arquivo-7476CC30.ots \
-           -f paper/ZND-11_Validacao_Sem_Divisao_CNJ_CPF_CNPJ_Z3_PT-BR.pdf
+           -f /tmp/v10_anchored.pdf  # extract v1.0 via: git show d0c8ac9:paper/ZND-11_Validacao_Sem_Divisao_CNJ_CPF_CNPJ_Z3_PT-BR.pdf
 ```
 
 ### 3. Verify Online
@@ -44,3 +44,5 @@ ots verify proof/registrarobra/ots/prova-blockchain-arquivo-7476CC30.ots \
   - Paper EN: https://registrarobra.com.br/verificar?hash=fe1b22cb508a06a181c1380710f44315686cd43a8b70c11103900d5ec5c85033
   - Paper PT-BR: https://registrarobra.com.br/verificar?hash=541bfea66799f77954ae475f51793b409684a3d71aa189245c0f11b840c2743d
   - Source `v1.0.0`: https://registrarobra.com.br/verificar?hash=b04cb6188dc2057046825c1f12ebf891fc244b3e8750176f2c62a2e55e884ce2
+
+> **Version Provenance Note (`v1.0` Anchor vs. `v1.2` PDFs):** The SHA-256 digests and OpenTimestamps (`.ots`) proofs in this directory anchor the **initial `v1.0` release** prior to subsequent `v1.1`/`v1.2` academic revisions. To verify the `.ots` proofs against the exact anchored `v1.0` bytes, extract the `v1.0` file via `git show d0c8ac9:paper/<file>.pdf > /tmp/v10.pdf` (when present in repository history) or use the original `v1.0` Zenodo archival zip rather than passing the revised `v1.2` PDF in `paper/`.

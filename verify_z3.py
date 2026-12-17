@@ -39,7 +39,9 @@ def prove_mod11():
     t0 = time.perf_counter()
     s = Solver()
     v = BitVec('s', 32)
-    s.add(ULE(v, 1000))
+    # Covers numeric CPF/CNPJ (max s=585) AND Alphanumeric CNPJ IN RFB 2.229/2024 (max s=2,622)
+    # up to the exact theoretical upper bound s <= 32,767
+    s.add(ULE(v, 32767))
 
     prod64 = ZeroExt(32, v) * 2979
     q = LShR(v * 2979, 15)
@@ -52,7 +54,7 @@ def prove_mod11():
     ))
     res = s.check()
     dt = (time.perf_counter() - t0) * 1000.0
-    print(f"[Z3-2] CPF/CNPJ mod 11 (M=2979, s=15):     {res} ({dt:.1f} ms)")
+    print(f"[Z3-2] CPF/CNPJ (num+alnum) mod 11 (M=2979, s=15, v<=32767): {res} ({dt:.1f} ms)")
     assert res == unsat
 
 if __name__ == '__main__':

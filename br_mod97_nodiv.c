@@ -4,7 +4,7 @@
  *    in Unsigned 32-Bit Arithmetic"
  * Author: R. Morbeck (Merun Labs, Brasilia, DF, Brazil) — ORCID: 0009-0009-8291-4263 — MIT License
  *
- * v1.1 (ACM/IEEE/USENIX Grade):
+ * v1.1 (Reproducible Artifact):
  *   - Core-2 thread affinity pinning (Windows SetThreadAffinityMask / Linux pthread_setaffinity_np)
  *   - Palindromic ABBA r=15 paired ratios with fail-closed rIQR <= 5.0% gate
  *   - Deterministic 95% Percentile Bootstrap CI (B=4000), Exact Wilcoxon Signed-Rank p, & Cliff's Delta
@@ -92,10 +92,87 @@ NOINLINE uint32_t cnj_mod97_branchless_4dig(const char *s) {
     return r;
 }
 
-/* Pure 32-bit, zero-division, branchless mod 11 for CPF/CNPJ weighted sums s in [0, 1000] */
+/* Pure 32-bit, zero-division, branchless mod 11 for CPF/CNPJ weighted sums
+ * Exact for ALL s in [0, 32767] (covers numeric sums <= 585 AND alphanumeric CNPJ
+ * IN RFB 2.229/2024 max weighted sum = 2,622). */
 static inline uint32_t mod11_branchless_u32(uint32_t s) {
     uint32_t q = (s * 2979u) >> 15;
     return s - q * 11u;
+}
+
+/* Complete CNJ 20-digit validator (Res. CNJ 65/2008, ISO/IEC 7064 MOD 97-10):
+ * Input: 20 ASCII digits NNNNNNNDDAAAAJTROOOO -> reorder DD to end -> require rem == 1. */
+NOINLINE int cnj_validate_nodiv(const char *s20) {
+    char re[20];
+    for (int i = 0; i < 7; ++i) re[i] = s20[i];
+    for (int i = 0; i < 11; ++i) re[7 + i] = s20[9 + i];
+    re[18] = s20[7];
+    re[19] = s20[8];
+    for (int i = 0; i < 20; ++i) {
+        if (re[i] < '0' || re[i] > '9') return 0;
+    }
+    return cnj_mod97_branchless_4dig(re) == 1u;
+}
+
+/* Complete CPF 11-digit division-free validator (rejects all-equal sequences) */
+NOINLINE int cpf_validate_nodiv(const char *s11) {
+    uint32_t d[11];
+    uint32_t diff = 0;
+    for (int i = 0; i < 11; ++i) {
+        if (s11[i] < '0' || s11[i] > '9') return 0;
+        d[i] = (uint32_t)(s11[i] - '0');
+        diff |= (d[i] ^ d[0]);
+    }
+    if (diff == 0u) return 0;
+    uint32_t s1 = 0, s2 = 0;
+    for (int i = 0; i < 9; ++i) {
+        s1 += d[i] * (uint32_t)(10 - i);
+        s2 += d[i] * (uint32_t)(11 - i);
+    }
+    uint32_t r1 = mod11_branchless_u32(s1);
+    uint32_t dv1 = (r1 < 2u) ? 0u : (11u - r1);
+    if (dv1 != d[9]) return 0;
+    s2 += dv1 * 2u;
+    uint32_t r2 = mod11_branchless_u32(s2);
+    uint32_t dv2 = (r2 < 2u) ? 0u : (11u - r2);
+    return dv2 == d[10];
+}
+
+/* Complete CNPJ 14-char division-free validator supporting BOTH numeric and
+ * Alphanumeric CNPJ (IN RFB n. 2.229/2024, effective July 2026):
+ * positions 0..11 accept '0'..'9' or 'A'..'Z' (value = ASCII - 48); positions 12..13 are '0'..'9'. */
+NOINLINE int cnpj_validate_nodiv(const char *s14) {
+    static const uint32_t W1[12] = {5,4,3,2,9,8,7,6,5,4,3,2};
+    static const uint32_t W2[13] = {6,5,4,3,2,9,8,7,6,5,4,3,2};
+    uint32_t d[14];
+    uint32_t diff = 0;
+    for (int i = 0; i < 12; ++i) {
+        unsigned char ch = (unsigned char)s14[i];
+        int is_num = (ch >= '0' && ch <= '9');
+        int is_upp = (ch >= 'A' && ch <= 'Z');
+        if (!is_num && !is_upp) return 0;
+        d[i] = (uint32_t)(ch - 48u);
+        diff |= (d[i] ^ d[0]);
+    }
+    for (int i = 12; i < 14; ++i) {
+        unsigned char ch = (unsigned char)s14[i];
+        if (ch < '0' || ch > '9') return 0;
+        d[i] = (uint32_t)(ch - 48u);
+        diff |= (d[i] ^ d[0]);
+    }
+    if (diff == 0u) return 0;
+    uint32_t s1 = 0, s2 = 0;
+    for (int i = 0; i < 12; ++i) {
+        s1 += d[i] * W1[i];
+        s2 += d[i] * W2[i];
+    }
+    uint32_t r1 = mod11_branchless_u32(s1);
+    uint32_t dv1 = (r1 < 2u) ? 0u : (11u - r1);
+    if (dv1 != d[12]) return 0;
+    s2 += dv1 * 2u;
+    uint32_t r2 = mod11_branchless_u32(s2);
+    uint32_t dv2 = (r2 < 2u) ? 0u : (11u - r2);
+    return dv2 == d[13];
 }
 
 static int verify_exhaustive(void) {
@@ -116,11 +193,11 @@ static int verify_exhaustive(void) {
             ++checked;
         }
     }
-    printf("CNJ 4-DIG EXHAUSTIVE PROOF: %llu / 970000 EXACT PASS (max_y=%u, max_prod=%u < 2^29, 0 branches)\n",
+    printf("CNJ 4-DIG EXHAUSTIVE PROOF: %llu / 970000 EXACT PASS (max_y=%u, max_prod=%u < 2^29, 0 data-dependent branches)\n",
            (unsigned long long)checked, max_y, max_prod);
 
     uint32_t ok11 = 0;
-    for (uint32_t s = 0; s <= 1000u; ++s) {
+    for (uint32_t s = 0; s <= 32767u; ++s) {
         uint32_t got = mod11_branchless_u32(s);
         if (got != s % 11u || got >= 11u) {
             fprintf(stderr, "MOD11 FAIL at s=%u\n", s);
@@ -128,8 +205,21 @@ static int verify_exhaustive(void) {
         }
         ++ok11;
     }
-    printf("CPF/CNPJ MOD-11 EXHAUSTIVE PROOF: %u / 1001 EXACT PASS (max_prod=%u < 2^22, 0 branches)\n",
-           ok11, 1000u * 2979u);
+    printf("CPF/CNPJ (NUM+ALNUM) MOD-11 EXHAUSTIVE PROOF: %u / 32768 EXACT PASS (covers alnum max s=2622, max_prod=%u < 2^27)\n",
+           ok11, 32767u * 2979u);
+
+    /* End-to-end validator checks (including official Receita Federal alphanumeric CNPJ 12ABC34501DE35) */
+    if (!cnj_validate_nodiv("00000018320188070001") || cnj_validate_nodiv("00000018420188070001")) {
+        fprintf(stderr, "CNJ VALIDATOR FAIL\n"); return 1;
+    }
+    if (!cpf_validate_nodiv("52998224725") || cpf_validate_nodiv("52998224726") || cpf_validate_nodiv("11111111111")) {
+        fprintf(stderr, "CPF VALIDATOR FAIL\n"); return 1;
+    }
+    if (!cnpj_validate_nodiv("11222333000181") || cnpj_validate_nodiv("11222333000182") ||
+        !cnpj_validate_nodiv("12ABC34501DE35") || cnpj_validate_nodiv("12ABC34501DE36")) {
+        fprintf(stderr, "CNPJ (NUM+ALNUM) VALIDATOR FAIL\n"); return 1;
+    }
+    printf("END_TO_END_VALIDATORS: CNJ + CPF + CNPJ_NUM + CNPJ_ALNUM(12.ABC.345/01DE-35) PASS\n");
     return 0;
 }
 
