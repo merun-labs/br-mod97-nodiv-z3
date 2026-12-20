@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this validator or formal proof, please cite it as below."
 title: "br-mod97-nodiv-z3: Division-Free, Branchless CNJ mod 97 and CPF/CNPJ mod 11 Validator with Z3 Proofs (ZND-11)"
-version: "1.2.0"
-date-released: "2026-12-17"
+version: "1.3.0"
+date-released: "2026-12-20"
 license: MIT
 repository-code: "https://github.com/merun-labs/br-mod97-nodiv-z3"
 doi: "10.5281/zenodo.25294691"
